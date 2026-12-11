@@ -1,0 +1,7 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { useState } from 'react';
+import { PageHeading, ProjectGrid, FinalCTA } from '@/components/site';
+import { Button } from '@/components/ui/button';
+import { projects, pageHead } from '@/lib/site-data';
+export const Route=createFileRoute('/realisations/')({head:()=>pageHead('Réalisations et parcours des membres','Découvrez les sites, applications et identités visuelles issus du parcours des membres de NOVASTACK-BJ et de ses projets internes.'),component:Projects});
+function Projects(){const[category,setCategory]=useState('Tout');const categories=['Tout',...Array.from(new Set(projects.map(p=>p.category)))];const items=category==='Tout'?projects:projects.filter(p=>p.category===category);return <><PageHeading kicker="Réalisations" title="Des idées qui deviennent des expériences." description="Découvrez des projets issus du parcours de nos membres, ainsi que nos projets personnels et internes. Leur origine est précisée sur chaque fiche."/><section className="section"><div className="site-container"><div className="filters" aria-label="Filtrer les projets">{categories.map(c=><Button key={c} variant={category===c?'default':'outline'} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</Button>)}</div>{items.length?<ProjectGrid items={items}/>:<div className="py-16 text-center border-y border-border"><h2 className="text-2xl mb-4">Des exemples arrivent bientôt.</h2></div>}</div></section><FinalCTA/></>}
